@@ -68,7 +68,7 @@ More detail, including the request flow and data model, is in [docs/architecture
 Requires Node.js 20 or later.
 
 ```sh
-git clone https://github.com/<you>/vibesafe.git
+git clone https://github.com/WakhraDJ/Vibe-Code-Safe-Pitching-Solution-Piracy-Safe-Document-Sharing/
 cd vibesafe
 npm ci
 cp .dev.vars.example .dev.vars
