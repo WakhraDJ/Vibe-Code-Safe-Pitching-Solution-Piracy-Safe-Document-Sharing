@@ -1,0 +1,15 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0f1115; color: #e8e8e8; font: 15px/1.5 system-ui, sans-serif; }
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; overflow: hidden; }
+#app { height: 100%; display: flex; align-items: center; justify-content: center; }
+#status { opacity: .8; }
+canvas { display: block; background: #fff; -webkit-user-drag: none; pointer-events: auto; }
+#controls { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; align-items: center;
+  background: rgba(20,22,28,.8); padding: 6px 12px; border-radius: 999px; }
+#controls button { background: none; border: 0; color: inherit; font-size: 22px; cursor: pointer; padding: 0 8px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+body.shield canvas { filter: blur(24px) brightness(1.4); }
+body.notice main { max-width: 420px; margin: 20vh auto; padding: 0 24px; }
+body.notice h1 { font-size: 20px; }
+@media print { body:not(.open) { display: none !important; } }
+body.open { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }

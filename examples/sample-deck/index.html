@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sample deck (fictional)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #111; }
+  section.slide { width: 1920px; height: 1080px; padding: 120px 160px; display: flex; flex-direction: column; justify-content: center; color: #1b1d22; background: #f6f7f9; }
+  section.slide.dark { background: #0f2a4a; color: #fff; }
+  .kicker { font-size: 28px; letter-spacing: .12em; text-transform: uppercase; color: #1b8a8f; font-weight: 700; }
+  h1 { font-size: 120px; margin: 20px 0; line-height: 1.05; }
+  h2 { font-size: 84px; margin: 0 0 48px; }
+  p, li { font-size: 44px; line-height: 1.45; max-width: 1500px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .tile { background: #fff; border-radius: 24px; padding: 48px; border-top: 10px solid #1b8a8f; }
+  .tile b { display: block; font-size: 96px; }
+  .tile span { font-size: 32px; color: #5d6270; }
+  .note { font-size: 26px; color: #8fa3bb; margin-top: 60px; }
+</style>
+</head>
+<body>
+<section class="slide dark">
+  <div class="kicker">Sample deck · fictional company</div>
+  <h1>Acme Example Co.<br>Seed round</h1>
+  <p>A made-up pitch deck that shows how VibeSafe turns HTML slides into watermarked images.</p>
+  <p class="note">Every name and number in this deck is dummy data.</p>
+</section>
+<section class="slide">
+  <div class="kicker">Problem</div>
+  <h2>Sharing a deck means losing control of it</h2>
+  <ul>
+    <li>PDF attachments get forwarded without you knowing</li>
+    <li>Text is copied into other documents</li>
+    <li>You cannot tell who opened what, or when</li>
+  </ul>
+</section>
+<section class="slide">
+  <div class="kicker">Traction (dummy numbers)</div>
+  <h2>Growing every month</h2>
+  <div class="grid">
+    <div class="tile"><b>1,240</b><span>Teams on the waitlist</span></div>
+    <div class="tile"><b>38%</b><span>Month-on-month growth</span></div>
+    <div class="tile"><b>$12k</b><span>Monthly recurring revenue</span></div>
+  </div>
+</section>
+<section class="slide">
+  <div class="kicker">The ask</div>
+  <h2>$1.5M to reach 10,000 teams</h2>
+  <p>Hiring two engineers, one designer and a growth lead over 18 months.</p>
+</section>
+<section class="slide dark">
+  <div class="kicker">Thank you</div>
+  <h1>Questions?</h1>
+  <p>hello@example.com (placeholder address)</p>
+</section>
+</body>
+</html>

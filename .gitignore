@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output from scripts/build-deck.mjs (slide images, manifests)
+out/
+
+# Wrangler local state and secrets
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+
+# Your own decks: keep private content out of the repo
+decks/
+
+# Captures and logs
+*.har
+*.log
+npm-debug.log*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

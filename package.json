@@ -1,0 +1,23 @@
+{
+  "name": "vibesafe",
+  "version": "0.1.0",
+  "description": "Share HTML pitch decks and reports through signed, per-viewer links with watermarking, copy blocking and bot screening, on Cloudflare Workers.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "node --check src/index.js && echo 'Nothing to build: Wrangler bundles the Worker on deploy'",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.js",
+    "db:migrate": "wrangler d1 migrations apply vibesafe --remote",
+    "deck:build": "node scripts/build-deck.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0",
+    "wrangler": "^4.0.0"
+  }
+}

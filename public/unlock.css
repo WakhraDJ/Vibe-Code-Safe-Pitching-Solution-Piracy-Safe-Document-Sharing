@@ -1,0 +1,3 @@
+html, body { margin: 0; background: #fff; }
+#u { position: fixed; left: 0; right: 0; bottom: 14px; text-align: center; font: 12px system-ui, sans-serif; color: #b9bcc4; }
+#u button { all: unset; cursor: pointer; color: #9aa0ab; text-decoration: underline; padding: 6px 10px; }

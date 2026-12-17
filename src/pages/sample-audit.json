@@ -1,0 +1,579 @@
+{
+ "title": "Sample measurement audit",
+ "client": "Example Outdoor Gear (fictional)",
+ "date": "Sample date",
+ "property": "Analytics property: demo-property (fictional)",
+ "container": "Tag container: demo-container (fictional)",
+ "summary": "This is a sample audit that ships with VibeSafe so you can see an interactive page and both PDFs working. The shop, numbers and findings are invented. In this made-up example the shop's analytics misses early shopping steps, counts some later steps twice and does not recognise signed-in customers. Replace this file with your own report.",
+ "sources": [
+  {
+   "id": "analytics",
+   "name": "Analytics export",
+   "detail": "Dummy 90-day event and channel counts invented for this sample"
+  },
+  {
+   "id": "tags",
+   "name": "Tag manager review",
+   "detail": "A made-up tag container with 40 fictional tags"
+  },
+  {
+   "id": "live",
+   "name": "Live browser session",
+   "detail": "A pretend walk through the fictional shop"
+  }
+ ],
+ "kpis": [
+  {
+   "label": "Sessions, 90 days (dummy)",
+   "value": "120,000"
+  },
+  {
+   "label": "Revenue, 90 days (dummy)",
+   "value": "$250,000"
+  },
+  {
+   "label": "Findings and checks",
+   "value": "16"
+  },
+  {
+   "label": "Critical + High",
+   "value": "6",
+   "bad": true
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "priority": "Critical",
+   "area": "Ecommerce events",
+   "owner": "Developer",
+   "effort": "Medium",
+   "sources": [
+    "analytics",
+    "live"
+   ],
+   "title": "add_to_cart never fires",
+   "evidence": "Sample data: the analytics export shows 4 add_to_cart events in 90 days against 3,100 begin_checkout. In the pretend live session, Add to cart reloaded the page with no dataLayer push.",
+   "impact": "Cart-addition rate cannot be measured and ad platforms cannot learn from it.",
+   "fix": "Push add_to_cart to the dataLayer when the item is added, then send it with a tag on that event."
+  },
+  {
+   "id": "F2",
+   "priority": "High",
+   "area": "Ecommerce events",
+   "owner": "Analytics",
+   "effort": "Low",
+   "sources": [
+    "analytics",
+    "tags"
+   ],
+   "title": "view_item is not sent",
+   "evidence": "Sample data: product pages push product details, but no tag forwards them as view_item.",
+   "impact": "The product-level funnel cannot be analysed.",
+   "fix": "Add a view_item tag triggered by the product dataLayer push."
+  },
+  {
+   "id": "F3",
+   "priority": "High",
+   "area": "Data accuracy",
+   "owner": "Analytics",
+   "effort": "Low",
+   "sources": [
+    "tags",
+    "live"
+   ],
+   "title": "begin_checkout is counted twice",
+   "evidence": "Sample data: two tags fire begin_checkout on the same page load.",
+   "impact": "Checkout starts and conversion rates are overstated.",
+   "fix": "Remove the duplicate tag and keep the one fed by the dataLayer."
+  },
+  {
+   "id": "F4",
+   "priority": "High",
+   "area": "Data accuracy",
+   "owner": "Developer",
+   "effort": "Medium",
+   "sources": [
+    "analytics"
+   ],
+   "title": "Purchases are missing the transaction ID",
+   "evidence": "Sample data: 18% of purchase events arrive without a transaction_id, so refreshes of the thank-you page count again.",
+   "impact": "Revenue is inflated and cannot be reconciled with the order system.",
+   "fix": "Always send the order number as transaction_id."
+  },
+  {
+   "id": "F5",
+   "priority": "High",
+   "area": "Customers",
+   "owner": "Developer",
+   "effort": "Medium",
+   "sources": [
+    "live"
+   ],
+   "title": "Signed-in customers are not recognised",
+   "evidence": "Sample data: no user ID is sent after login.",
+   "impact": "Repeat buyers look like new users across devices.",
+   "fix": "Send a hashed customer ID after login."
+  },
+  {
+   "id": "F6",
+   "priority": "Medium",
+   "area": "Consent",
+   "owner": "Analytics",
+   "effort": "Low",
+   "sources": [
+    "tags",
+    "live"
+   ],
+   "title": "Tags fire before the consent banner is answered",
+   "evidence": "Sample data: three marketing tags fire on page load before any choice is made.",
+   "impact": "Privacy risk and data that may need to be deleted later.",
+   "fix": "Gate marketing tags on consent state."
+  },
+  {
+   "id": "F7",
+   "priority": "Medium",
+   "area": "Advertising",
+   "owner": "Marketing",
+   "effort": "Low",
+   "sources": [
+    "tags"
+   ],
+   "title": "Ad conversion uses the thank-you page URL",
+   "evidence": "Sample data: the ad conversion fires on any visit to /thank-you, including refreshes.",
+   "impact": "Ad platforms optimise on inflated conversions.",
+   "fix": "Fire the conversion on the purchase event with value and order ID."
+  },
+  {
+   "id": "F8",
+   "priority": "Medium",
+   "area": "Set-up",
+   "owner": "Analytics",
+   "effort": "Low",
+   "sources": [
+    "tags"
+   ],
+   "title": "Twelve unused tags in the container",
+   "evidence": "Sample data: twelve paused or orphaned tags remain in the fictional container.",
+   "impact": "Harder to maintain, easier to break.",
+   "fix": "Archive unused tags after a review."
+  },
+  {
+   "id": "F9",
+   "priority": "Medium",
+   "area": "Channels",
+   "owner": "Marketing",
+   "effort": "Low",
+   "sources": [
+    "analytics"
+   ],
+   "title": "Email campaigns land in Direct",
+   "evidence": "Sample data: newsletter links carry no campaign parameters.",
+   "impact": "Email revenue is under-reported.",
+   "fix": "Add utm parameters to every email link."
+  },
+  {
+   "id": "F10",
+   "priority": "Low",
+   "area": "Set-up",
+   "owner": "Analytics",
+   "effort": "Low",
+   "sources": [
+    "analytics"
+   ],
+   "title": "Internal traffic is not filtered",
+   "evidence": "Sample data: office visits are counted as customers.",
+   "impact": "Small distortion of engagement figures.",
+   "fix": "Define and activate an internal traffic filter."
+  },
+  {
+   "id": "F11",
+   "priority": "Low",
+   "area": "Ecommerce events",
+   "owner": "Developer",
+   "effort": "Low",
+   "sources": [
+    "live"
+   ],
+   "title": "remove_from_cart is not sent",
+   "evidence": "Sample data: removing an item from the cart sends nothing.",
+   "impact": "Cart abandonment reasons are harder to study.",
+   "fix": "Push remove_from_cart with the item removed."
+  },
+  {
+   "id": "F12",
+   "priority": "Low",
+   "area": "Channels",
+   "owner": "Marketing",
+   "effort": "Low",
+   "sources": [
+    "analytics"
+   ],
+   "title": "Social links are tagged inconsistently",
+   "evidence": "Sample data: the same network appears under four different source names.",
+   "impact": "Social reporting is fragmented.",
+   "fix": "Agree one naming list and apply it."
+  }
+ ],
+ "funnel": [
+  {
+   "event": "view_item_list",
+   "count": 48000,
+   "status": "ok",
+   "note": "Sent on listing pages"
+  },
+  {
+   "event": "view_item",
+   "count": 0,
+   "status": "missing",
+   "note": "Pushed but never sent (F2)"
+  },
+  {
+   "event": "add_to_cart",
+   "count": 4,
+   "status": "missing",
+   "note": "Practically never fires (F1)"
+  },
+  {
+   "event": "view_cart",
+   "count": 5200,
+   "status": "ok",
+   "note": "Sent on the cart page"
+  },
+  {
+   "event": "begin_checkout",
+   "count": 3100,
+   "status": "doubled",
+   "note": "Two tags send it (F3)"
+  },
+  {
+   "event": "add_payment_info",
+   "count": 1400,
+   "status": "ok",
+   "note": "Sent on the payment step"
+  },
+  {
+   "event": "purchase",
+   "count": 900,
+   "status": "misleading",
+   "note": "Some lack a transaction ID (F4)"
+  },
+  {
+   "event": "login",
+   "count": 0,
+   "status": "missing",
+   "note": "No user ID either (F5)"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Home",
+   "push": "page info only",
+   "sent": "page_view",
+   "verdict": "ok",
+   "note": "Works as expected"
+  },
+  {
+   "step": "Listing: tents",
+   "push": "view_item_list",
+   "sent": "view_item_list",
+   "verdict": "ok",
+   "note": "Items and prices present"
+  },
+  {
+   "step": "Product: sample tent",
+   "push": "view_item",
+   "sent": "page_view only",
+   "verdict": "bad",
+   "note": "view_item not forwarded (F2)"
+  },
+  {
+   "step": "Add to cart",
+   "push": "none",
+   "sent": "nothing",
+   "verdict": "bad",
+   "note": "Page reloads, no event (F1)"
+  },
+  {
+   "step": "Cart",
+   "push": "view_cart",
+   "sent": "view_cart",
+   "verdict": "ok",
+   "note": "Works"
+  },
+  {
+   "step": "Checkout",
+   "push": "begin_checkout",
+   "sent": "begin_checkout x2",
+   "verdict": "warn",
+   "note": "Counted twice (F3)"
+  },
+  {
+   "step": "Remove item",
+   "push": "none",
+   "sent": "nothing",
+   "verdict": "warn",
+   "note": "No remove_from_cart (F11)"
+  },
+  {
+   "step": "Purchase",
+   "push": "purchase",
+   "sent": "purchase",
+   "verdict": "na",
+   "note": "Not tested: no real order placed in the sample"
+  }
+ ],
+ "vendors": [
+  {
+   "vendor": "Analytics",
+   "steps": "All",
+   "sends": "page_view, view_item_list, view_cart, begin_checkout x2",
+   "gap": "No view_item, add_to_cart or user ID",
+   "ref": "F1, F2, F5"
+  },
+  {
+   "vendor": "Search ads pixel (fictional)",
+   "steps": "Thank-you page",
+   "sends": "Conversion on page view",
+   "gap": "Fires on refresh, no order ID",
+   "ref": "F7"
+  },
+  {
+   "vendor": "Social ads pixel (fictional)",
+   "steps": "All",
+   "sends": "PageView before consent",
+   "gap": "Ignores the consent choice",
+   "ref": "F6"
+  },
+  {
+   "vendor": "Chat widget (fictional)",
+   "steps": "All",
+   "sends": "Session start",
+   "gap": "None found",
+   "ref": ""
+  }
+ ],
+ "channels": [
+  {
+   "channel": "Direct",
+   "sessions": 52000,
+   "engagement": 0.44,
+   "duration": 35,
+   "revenue": 60000
+  },
+  {
+   "channel": "Organic Search",
+   "sessions": 31000,
+   "engagement": 0.66,
+   "duration": 190,
+   "revenue": 82000
+  },
+  {
+   "channel": "Paid Search",
+   "sessions": 18000,
+   "engagement": 0.61,
+   "duration": 170,
+   "revenue": 64000
+  },
+  {
+   "channel": "Paid Social",
+   "sessions": 11000,
+   "engagement": 0.38,
+   "duration": 60,
+   "revenue": 18000
+  },
+  {
+   "channel": "Email",
+   "sessions": 5000,
+   "engagement": 0.72,
+   "duration": 210,
+   "revenue": 21000
+  },
+  {
+   "channel": "Referral",
+   "sessions": 3000,
+   "engagement": 0.58,
+   "duration": 140,
+   "revenue": 5000
+  }
+ ],
+ "channelsNote": "In this dummy data Direct is the largest channel but its sessions are short, which usually means untagged traffic such as email (finding F9). Click a heading to sort.",
+ "currency": "USD",
+ "journeyNote": "A pretend walk through the fictional shop: home, a listing, a product, add to cart, cart, checkout and removing the item. Every step is invented for the sample.",
+ "payments": {
+  "intro": "Sample payment checks. All are invented to show how the Payments tab and the detailed PDF look. Items marked Verified would be ones you reproduced in your own data.",
+  "checks": [
+   [
+    "PY1",
+    "High",
+    "Confirm",
+    "Wallet payments may be hidden on phones",
+    "Phone shoppers may not see a one-tap payment option.",
+    "Open checkout on a phone and check which payment buttons appear."
+   ],
+   [
+    "PY2",
+    "Medium",
+    "Partly verified",
+    "Payment errors are not recorded",
+    "Failed payments are invisible in reports.",
+    "Trigger a declined test card and look for an event."
+   ],
+   [
+    "PY3",
+    "Medium",
+    "Verified",
+    "Order confirmation page loads slowly",
+    "Some shoppers refresh, which can count purchases twice (see F4).",
+    "Time the confirmation page on a slow connection."
+   ],
+   [
+    "PY4",
+    "Low if fixed elsewhere",
+    "Confirm",
+    "Instalment provider returns to the cart",
+    "Shoppers who return from the provider may abandon.",
+    "Complete a test instalment checkout and note the return page."
+   ]
+  ]
+ },
+ "devices": {
+  "note": "Sample data: users who began checkout, and the share who went on to purchase, by operating system. All figures are invented.",
+  "total": {
+   "began": 3100,
+   "bought": 900
+  },
+  "os": [
+   {
+    "os": "Windows",
+    "began": 700,
+    "bought": 250
+   },
+   {
+    "os": "Mac",
+    "began": 300,
+    "bought": 110
+   },
+   {
+    "os": "iOS",
+    "began": 1300,
+    "bought": 330
+   },
+   {
+    "os": "Android",
+    "began": 800,
+    "bought": 210
+   }
+  ],
+  "footnote": "Bar scale 0 to 50%. In this dummy data phones complete checkout least, so the payment step on phones is the first place to look (see Payments)."
+ },
+ "cro": {
+  "note": "A sample test backlog. With small traffic, checkout changes are usually shipped as fixes and measured before and after, while A/B tests run higher in the funnel where volume is larger.",
+  "items": [
+   [
+    "E1",
+    "High",
+    "A/B test",
+    "Medium",
+    "Shoppers lose their place when add to cart reloads the page",
+    "Add to cart without a reload, with a mini cart",
+    "Listing-to-cart rate"
+   ],
+   [
+    "E2",
+    "High",
+    "Ship and measure",
+    "Low",
+    "Too many form fields at checkout slow people down",
+    "Remove optional fields",
+    "Checkout completion"
+   ],
+   [
+    "E3",
+    "Medium",
+    "A/B test",
+    "Low",
+    "Delivery cost appears too late",
+    "Show delivery cost on the product page",
+    "Product-to-cart rate"
+   ],
+   [
+    "E4",
+    "Low",
+    "A/B test",
+    "Low",
+    "Reviews are below the fold on phones",
+    "Move the rating summary under the price",
+    "Product-to-cart rate"
+   ]
+  ]
+ },
+ "plan": [
+  {
+   "phase": "This week: tag manager only",
+   "items": [
+    {
+     "id": "P1",
+     "text": "Add a view_item tag",
+     "ref": "F2"
+    },
+    {
+     "id": "P2",
+     "text": "Remove the duplicate begin_checkout tag",
+     "ref": "F3"
+    },
+    {
+     "id": "P3",
+     "text": "Gate marketing tags on consent",
+     "ref": "F6"
+    }
+   ]
+  },
+  {
+   "phase": "Next sprint: developer work",
+   "items": [
+    {
+     "id": "P4",
+     "text": "Push add_to_cart and remove_from_cart",
+     "ref": "F1, F11"
+    },
+    {
+     "id": "P5",
+     "text": "Always send transaction_id",
+     "ref": "F4"
+    },
+    {
+     "id": "P6",
+     "text": "Send a hashed user ID after login",
+     "ref": "F5"
+    }
+   ]
+  },
+  {
+   "phase": "Then: payments and clean-up",
+   "items": [
+    {
+     "id": "P7",
+     "text": "Run the payment checks",
+     "ref": "PY1, PY2"
+    },
+    {
+     "id": "P8",
+     "text": "Fix the ad conversion trigger",
+     "ref": "F7"
+    },
+    {
+     "id": "P9",
+     "text": "Tag email links and tidy social names",
+     "ref": "F9, F12"
+    },
+    {
+     "id": "P10",
+     "text": "Archive unused tags and filter internal traffic",
+     "ref": "F8, F10"
+    }
+   ]
+  }
+ ],
+ "notice": "Sample content: Example Outdoor Gear is fictional and every figure is dummy data."
+}

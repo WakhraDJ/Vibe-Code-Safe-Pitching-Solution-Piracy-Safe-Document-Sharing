@@ -1,0 +1,227 @@
+{
+ "title": "Sample measurement audit: summary",
+ "client": "Example Outdoor Gear (fictional)",
+ "date": "Sample date",
+ "summary": "This two-page brief is generated from dummy data that ships with VibeSafe. In this invented example the shop's analytics misses early shopping steps, counts some later steps twice and does not recognise signed-in customers, so ad platforms learn from partly misleading signals. Every name and number here is fictional.",
+ "kpis": [
+  {
+   "label": "Sessions, 90 days (dummy)",
+   "value": "120,000"
+  },
+  {
+   "label": "Revenue, 90 days (dummy)",
+   "value": "$250,000"
+  },
+  {
+   "label": "Findings and checks",
+   "value": "16"
+  },
+  {
+   "label": "Critical + High",
+   "value": "6"
+  }
+ ],
+ "findings": [
+  [
+   "F1",
+   "Critical",
+   "Ecommerce events",
+   "A key shopping step is not recorded",
+   "Cart-addition rate cannot be measured and ad platforms cannot learn from it.",
+   "Website developer work"
+  ],
+  [
+   "F2",
+   "High",
+   "Ecommerce events",
+   "Product views are not reported",
+   "The product-level funnel cannot be analysed.",
+   "Analytics configuration"
+  ],
+  [
+   "F3",
+   "High",
+   "Data accuracy",
+   "Checkout starts are counted twice",
+   "Checkout starts and conversion rates are overstated.",
+   "Analytics configuration"
+  ],
+  [
+   "F4",
+   "High",
+   "Data accuracy",
+   "Some purchases can be counted twice",
+   "Revenue is inflated and cannot be reconciled with the order system.",
+   "Website developer work"
+  ],
+  [
+   "F5",
+   "High",
+   "Customers",
+   "Returning customers are not recognised",
+   "Repeat buyers look like new users across devices.",
+   "Website developer work"
+  ],
+  [
+   "F6",
+   "Medium",
+   "Consent",
+   "Some tags run before consent",
+   "Privacy risk and data that may need to be deleted later.",
+   "Analytics configuration"
+  ],
+  [
+   "F7",
+   "Medium",
+   "Advertising",
+   "Ad conversions are inflated",
+   "Ad platforms optimise on inflated conversions.",
+   "Marketing team"
+  ],
+  [
+   "F8",
+   "Medium",
+   "Set-up",
+   "Unused tags clutter the set-up",
+   "Harder to maintain, easier to break.",
+   "Analytics configuration"
+  ],
+  [
+   "F9",
+   "Medium",
+   "Channels",
+   "Email sales are credited to the wrong channel",
+   "Email revenue is under-reported.",
+   "Marketing team"
+  ],
+  [
+   "F10",
+   "Low",
+   "Set-up",
+   "Staff visits are counted",
+   "Small distortion of engagement figures.",
+   "Analytics configuration"
+  ],
+  [
+   "F11",
+   "Low",
+   "Ecommerce events",
+   "Cart removals are not recorded",
+   "Cart abandonment reasons are harder to study.",
+   "Website developer work"
+  ],
+  [
+   "F12",
+   "Low",
+   "Channels",
+   "Social sources are named inconsistently",
+   "Social reporting is fragmented.",
+   "Marketing team"
+  ],
+  [
+   "PY1",
+   "High",
+   "Payments",
+   "Wallet payments may be hidden on phones",
+   "Phone shoppers may not see a one-tap payment option.",
+   "Check with the payment provider"
+  ],
+  [
+   "PY2",
+   "Medium",
+   "Payments",
+   "Payment errors are not recorded",
+   "Failed payments are invisible in reports.",
+   "Check with the payment provider"
+  ],
+  [
+   "PY3",
+   "Medium",
+   "Payments",
+   "Order confirmation page loads slowly",
+   "Some shoppers refresh, which can count purchases twice (see F4).",
+   "Check with the payment provider"
+  ],
+  [
+   "PY4",
+   "Low",
+   "Payments",
+   "Instalment provider returns to the cart",
+   "Shoppers who return from the provider may abandon.",
+   "Check with the payment provider"
+  ]
+ ],
+ "direction": [
+  "This week: configuration fixes that remove double counting and restore missing views.",
+  "Next sprint: developer work to record missing shopper actions and recognise customers.",
+  "Then: payment checks, consent review and clean-up."
+ ],
+ "themes": [
+  [
+   "Shopper journey",
+   [
+    "F1",
+    "F2",
+    "F11"
+   ]
+  ],
+  [
+   "Data accuracy",
+   [
+    "F3",
+    "F4",
+    "F10"
+   ]
+  ],
+  [
+   "Payments",
+   [
+    "PY1",
+    "PY2",
+    "PY3",
+    "PY4"
+   ]
+  ],
+  [
+   "Advertising and channels",
+   [
+    "F7",
+    "F9",
+    "F12"
+   ]
+  ],
+  [
+   "Customers and consent",
+   [
+    "F5",
+    "F6"
+   ]
+  ],
+  [
+   "Set-up",
+   [
+    "F8"
+   ]
+  ]
+ ],
+ "top": [
+  [
+   "A key shopping step is not recorded",
+   "Cart additions are invisible, so reporting and ad learning start from a gap."
+  ],
+  [
+   "Checkout and purchases are overstated",
+   "Counting some steps twice inflates conversion rates."
+  ],
+  [
+   "Returning customers look new",
+   "Without a customer ID, loyalty and repeat purchase cannot be measured."
+  ],
+  [
+   "Payments on phones need checking",
+   "In the sample data, phones complete checkout least."
+  ]
+ ],
+ "kicker": "VIBESAFE  |  SAMPLE AUDIT (DUMMY DATA)",
+ "heading": "Sample audit: executive brief"
+}
